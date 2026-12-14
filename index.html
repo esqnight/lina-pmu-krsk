@@ -11,6 +11,11 @@
 <script src="js/pricing.js" defer></script>
 <script src="js/booking.js" defer></script>
 <script src="js/interface.js" defer></script>
+<link rel="stylesheet" href="css/editorial.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="js/silk.js"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,7 +30,7 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#top">LINA<span>PMU</span></a>
-<nav id="nav"><a href="#combo">Калькулятор</a><a href="#services">Услуги</a><a href="#process">О&nbsp;процедуре</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+<nav id="nav"><a href="#combo">Калькулятор</a><a href="#services">Услуги</a><a href="#gallery">Работы</a><a href="#healing">Заживление</a><a href="#studio">О&nbsp;студии</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+79535949931">+7 (953) 594-99-31</a>
 <a class="button outline" href="#combo">Записаться <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"></button>
@@ -37,27 +42,33 @@
 <div class="copy">
 <div class="eyebrow"><svg><use href="#pin"/></svg>Красноярск <i>•</i> ул.&nbsp;Алексеева, 34 <i>•</i> опыт 9+ лет</div>
 <h1>Натуральный перманентный макияж в&nbsp;Красноярске <span>с&nbsp;зажившим эффектом на&nbsp;2&nbsp;года</span></h1>
-<p class="lead">Пудровые брови, акварельные губы и&nbsp;межресничка за&nbsp;1,5&nbsp;часа. Подбираем пигмент под ваш цветотип, чтобы утром лицо выглядело свежим без косметики.</p>
+<p class="lead">Пудровые брови, акварельные губы и&nbsp;межресничка за&nbsp;1,5&nbsp;часа. Подбираем пигмент под&nbsp;ваш цветотип, чтобы утром лицо выглядело свежим без&nbsp;косметики.</p>
 <div class="facts">
 <div><svg><use href="#spark"/></svg><b>5&nbsp;000+</b><small>процедур</small></div>
-<div><svg><use href="#clock"/></svg><b>1,5&nbsp;часа</b><small>длительность сеанса</small></div>
-<div><svg><use href="#heart"/></svg><b>до&nbsp;2&nbsp;лет</b><small>стойкость цвета</small></div>
+<div><svg><use href="#clock"/></svg><b>1,5&nbsp;часа</b><small>сеанс</small></div>
+<div><svg><use href="#heart"/></svg><b>до&nbsp;2&nbsp;лет</b><small>стойкость</small></div>
 </div>
-<div class="actions"><a class="button" href="#combo">Рассчитать комбо со&nbsp;скидкой <svg><use href="#down"/></svg></a><a class="button light" href="https://vk.me/lina_pmu" target="_blank" rel="noopener"><svg><use href="#vk"/></svg>Бесплатная консультация в&nbsp;ВК</a></div>
+<div class="actions"><a class="button" href="#combo">Рассчитать комбо-скидку <svg><use href="#down"/></svg></a><a class="button light" href="https://vk.me/lina_pmu" target="_blank" rel="noopener"><svg><use href="#vk"/></svg>Записаться в&nbsp;ВК</a></div>
 </div>
-<div class="cover">
-<img src="assets/images/hero-beauty.jpg" alt="Естественный оттенок губ и&nbsp;мягкая линия бровей" fetchpriority="high">
-<a class="promo" href="#combo"><svg><use href="#calendar"/></svg><div>Запись на&nbsp;декабрь–январь<small>Скидка до&nbsp;3&nbsp;000&nbsp;₽ при выборе от&nbsp;2&nbsp;зон</small></div><svg><use href="#arrow"/></svg></a>
+<figure class="portrait">
+<div class="compare">
+<img src="assets/images/beauty-after.jpg" width="768" height="1024" alt="Визуализация пудровых бровей и&nbsp;акварельных губ" fetchpriority="high">
+<img class="before" src="assets/images/beauty-before.jpg" width="768" height="1024" alt="Исходный образ без&nbsp;макияжа" fetchpriority="high">
+<span class="tag">До&nbsp;процедуры</span><span class="tag after">Через 30&nbsp;дней</span>
+<div class="divider"><span><svg viewBox="0 0 32 24"><path d="M11 6l-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
+<input id="curtain" type="range" min="0" max="100" value="50" aria-label="Сравнить образ до&nbsp;процедуры и&nbsp;заживший результат через 30&nbsp;дней">
 </div>
+<figcaption>Визуализация зажившего результата <a href="#gallery">Работы Лины <svg><use href="#down"/></svg></a></figcaption>
+</figure>
 </div></section>
 <section class="wrap block" id="combo">
 <div class="kicker">Калькулятор стоимости</div>
 <h2>Соберите своё комбо</h2>
 <div class="builder">
 <div id="options">
-<label class="option"><input type="checkbox" value="8000" checked><span><strong>Пудровые брови</strong><small>Мягкое напыление без плотного закраса</small></span><b>8&nbsp;000&nbsp;₽</b></label>
+<label class="option"><input type="checkbox" value="8000" checked><span><strong>Пудровые брови</strong><small>Мягкое напыление без&nbsp;плотного закраса</small></span><b>8&nbsp;000&nbsp;₽</b></label>
 <label class="option"><input type="checkbox" value="8000" checked><span><strong>Акварельные губы</strong><small>Ровный контур и&nbsp;свежий оттенок</small></span><b>8&nbsp;000&nbsp;₽</b></label>
-<label class="option"><input type="checkbox" value="6500" ><span><strong>Межресничка / стрелка с&nbsp;растушёвкой</strong><small>Выразительный взгляд без подводки</small></span><b>6&nbsp;500&nbsp;₽</b></label>
+<label class="option"><input type="checkbox" value="6500" ><span><strong>Межресничка / стрелка с&nbsp;растушёвкой</strong><small>Выразительный взгляд без&nbsp;подводки</small></span><b>6&nbsp;500&nbsp;₽</b></label>
 <label class="option"><input type="checkbox" value="1500" ><span><strong>Перекрытие / коррекция старого татуажа</strong><small>Дополнительно к&nbsp;выбранным зонам</small></span><b>+1&nbsp;500&nbsp;₽</b></label>
 </div>
 <aside class="panel"><h3>Ваш расчёт</h3><p>Две зоны — скидка 1&nbsp;500&nbsp;₽.<br>Три зоны — скидка 3&nbsp;000&nbsp;₽.</p>
@@ -66,42 +77,94 @@
 <button class="button" id="book">Зафиксировать скидку и&nbsp;записаться</button></aside>
 </div></section>
 <section class="wrap block" id="services">
-<div class="kicker">Работы Лины</div><h2>Услуги и&nbsp;техники студии</h2>
+<div class="kicker">Прайс-лист</div><h2>Услуги и&nbsp;техники студии</h2>
 <div class="grid">
-<article class="card"><img src="assets/images/brows.jpg" loading="lazy" alt="Зажившие брови"><div><h3>Пудровое напыление бровей</h3><p>Растягиваю цвет от&nbsp;прозрачного начала к&nbsp;хвостику. После заживления остаётся мягкая тень, словно вы слегка прошлись по&nbsp;бровям кистью.</p><div class="line"><b>8&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
-<article class="card"><img src="assets/images/lips.jpg" loading="lazy" alt="Акварельный оттенок губ"><div><h3>Перманентный макияж губ</h3><p>Возвращаю цвет бледным участкам и&nbsp;выравниваю асимметрию. Для эффекта «зацелованных» губ растушёвываю оттенок без резкой границы.</p><div class="line"><b>8&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
+<article class="card"><img src="assets/images/brows.jpg" loading="lazy" alt="Зажившие брови"><div><h3>Пудровое напыление бровей</h3><p>Растягиваю цвет от&nbsp;прозрачного начала к&nbsp;хвостику. После заживления остаётся мягкая тень, словно вы&nbsp;слегка прошлись по&nbsp;бровям кистью.</p><div class="line"><b>8&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
+<article class="card"><img src="assets/images/lips.jpg" loading="lazy" alt="Акварельный оттенок губ"><div><h3>Перманентный макияж губ</h3><p>Возвращаю цвет бледным участкам и&nbsp;выравниваю асимметрию. Для&nbsp;эффекта «зацелованных» губ растушёвываю оттенок без&nbsp;резкой границы.</p><div class="line"><b>8&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
 <article class="card"><img src="assets/images/eyes.jpg" loading="lazy" alt="Стрелка с&nbsp;растушёвкой"><div><h3>Межресничное пространство и&nbsp;стрелки</h3><p>Заполняю промежутки между ресницами, чтобы они казались гуще. Если хочется приподнять внешний уголок глаза, добавляю мягкую стрелку.</p><div class="line"><b>6&nbsp;500&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
-<article class="card"><img src="assets/images/correction.jpg" loading="lazy" alt="Пример оформления бровей и&nbsp;век"><div><h3>Исправление неудачного татуажа</h3><p>Сначала оценю плотность старого цвета. Если серый или красный пигмент слишком яркий, начнём с&nbsp;осветления. Новую форму согласуем перед перекрытием.</p><div class="line"><b>от&nbsp;4&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
+<article class="card"><img src="assets/images/correction.jpg" loading="lazy" alt="Пример оформления бровей и&nbsp;век"><div><h3>Исправление неудачного татуажа</h3><p>Сначала оценю плотность старого цвета. Если серый или&nbsp;красный пигмент слишком яркий, начнём с&nbsp;осветления. Новую форму согласуем перед перекрытием.</p><div class="line"><b>от&nbsp;4&nbsp;000&nbsp;₽</b><b>1,5&nbsp;часа</b></div></div></article>
 </div><a class="more" href="https://vk.ru/albums-93629984" target="_blank" rel="noopener">Смотреть альбомы в&nbsp;ВК <svg><use href="#arrow"/></svg></a>
 </section>
+<section class="wrap block" id="gallery">
+<div class="kicker">Портфолио Лины</div>
+<h2>Зажившие брови и&nbsp;другие работы</h2>
+<div class="filters" role="group" aria-label="Фильтр работ">
+<button data-filter="all" aria-pressed="true">Все работы</button>
+<button data-filter="brows" aria-pressed="false">Пудровые брови</button>
+<button data-filter="lips" aria-pressed="false">Акварельные губы</button>
+<button data-filter="eyes" aria-pressed="false">Межресничка</button>
+</div>
+<div class="folio" data-show="all">
+<a data-category="brows" href="https://vk.ru/wall-93629984_2840" target="_blank" rel="noopener">
+<div class="shot arch"><img src="assets/images/arch.jpg" alt="Зажившие брови" loading="lazy"><svg><use href="#arrow"/></svg></div>
+<div class="caption"><div><h3>Зажившие брови</h3><small><i style="background:#875e46"></i>Мягкий каштан</small></div><b>1,5&nbsp;часа</b></div>
+</a>
+<a data-category="lips" href="https://vk.ru/wall-93629984_2841" target="_blank" rel="noopener">
+<div class="shot rose"><img src="assets/images/rose.jpg" alt="Акварельные губы" loading="lazy"><svg><use href="#arrow"/></svg></div>
+<div class="caption"><div><h3>Акварельные губы</h3><small><i style="background:#bb6267"></i>Чайная роза</small></div><b>1,5&nbsp;часа</b></div>
+</a>
+<a data-category="eyes" href="https://vk.ru/wall-93629984_2838" target="_blank" rel="noopener">
+<div class="shot liner"><img src="assets/images/liner.jpg" alt="Межресничка и&nbsp;стрелка" loading="lazy"><svg><use href="#arrow"/></svg></div>
+<div class="caption"><div><h3>Межресничка и&nbsp;стрелка</h3><small><i style="background:#403735"></i>Тёплый графит</small></div><b>1,5&nbsp;часа</b></div>
+</a>
+<a data-category="brows" href="https://vk.ru/wall-93629984_2850" target="_blank" rel="noopener">
+<div class="shot powder"><img src="assets/images/powder.jpg" alt="Зажившие пудровые брови" loading="lazy"><svg><use href="#arrow"/></svg></div>
+<div class="caption"><div><h3>Зажившие пудровые брови</h3><small><i style="background:#ab826c"></i>Ореховый блонд</small></div><b>1,5&nbsp;часа</b></div>
+</a>
+</div></section>
 <section class="wrap block split" id="process">
 <img loading="lazy" src="assets/images/lina.jpg" alt="Лина, мастер перманентного макияжа">
-<div><div class="kicker">Мастер Лина • 9+ лет опыта</div><h2>Как проходит процедура</h2>
-<p>Я работаю в&nbsp;аппаратной технике. Перед началом вскрываю при вас стерильный одноразовый модуль.</p>
+<div><div class="kicker">Мастер Лина • 9+ лет опыта</div><h2>Как&nbsp;проходит процедура</h2>
+<p>Я&nbsp;работаю в&nbsp;аппаратной технике. Перед началом вскрываю при&nbsp;вас стерильный одноразовый модуль.</p>
 <ol>
 <li><h3>Рисуем эскиз</h3>Смотрим на&nbsp;форму в&nbsp;зеркале, сверяем изгиб и&nbsp;длину до&nbsp;миллиметра. Начинаю только после вашего согласия.</li>
 <li><h3>Выбираем оттенок</h3>Чтобы избежать эффекта «синих бровей», учитываю подтон кожи и&nbsp;цвет волос. Показываю оттенки сертифицированных пигментов на&nbsp;коже.</li>
-<li><h3>Наносим пигмент</h3>На&nbsp;одну зону отвожу 1,5&nbsp;часа. Для комфорта использую аппликационную анестезию.</li>
+<li><h3>Наносим пигмент</h3>На&nbsp;одну зону отвожу 1,5&nbsp;часа. Для&nbsp;комфорта использую аппликационную анестезию.</li>
 <li><h3>Обсуждаем уход</h3>Даю с&nbsp;собой уходовый набор и&nbsp;памятку. Если дома появятся вопросы, напишите мне в&nbsp;ВК.</li>
 </ol></div></section>
+<section id="healing" class="block"><div class="wrap">
+<div class="kicker">Календарь заживления</div><h2>Как&nbsp;меняется пигмент по&nbsp;дням</h2>
+<div class="stages" role="group" aria-label="Срок после процедуры">
+<button aria-pressed="true">День 1</button><button aria-pressed="false">Дни 3–5</button><button aria-pressed="false">День 14</button><button aria-pressed="false">День 30</button>
+</div>
+<div class="stage" aria-live="polite">
+<div><h3>Сразу после процедуры</h3><p>Оттенок ярче, чем будет после заживления. Многие сразу возвращаются к&nbsp;делам. Если планируете важную встречу, оставьте запас времени — возможны покраснение и&nbsp;небольшой отёк.</p></div>
+<div hidden><h3>Лёгкое шелушение</h3><p>Кожа обновляется. Могут появиться тонкие корочки, а&nbsp;оттенок местами кажется светлее. Не&nbsp;снимайте их&nbsp;самостоятельно. Следуйте памятке по&nbsp;уходу, которую я&nbsp;дам после процедуры.</p></div>
+<div hidden><h3>Проявление цвета</h3><p>Постепенно проступает мягкий пудровый оттенок. Если он кажется слишком светлым, дайте коже ещё немного времени. Оценивать равномерность цвета пока рано.</p></div>
+<div hidden><h3>Оцениваем результат</h3><p>Примерно через месяц посмотрим, как&nbsp;распределился пигмент. Если после полного заживления останутся светлые участки, обсудим точечную коррекцию. Она может занять около 30&nbsp;минут. Цвет держится до&nbsp;2&nbsp;лет.</p></div>
+<div class="sample" aria-hidden="true"></div>
+</div>
+<small>Сроки ориентировочные. Заживление зависит от&nbsp;зоны и&nbsp;особенностей кожи.</small>
+</div></section>
+<section class="wrap block" id="studio"><div class="kicker">О&nbsp;мастере и&nbsp;стерильности</div><h2>В&nbsp;студии на&nbsp;Алексеева, 34</h2>
+<div class="studio-layout">
+<figure><img src="assets/images/interior.jpg" alt="Светлый кабинет с&nbsp;кушеткой" loading="lazy"><figcaption>Иллюстрация интерьера • Max Vakhtbovych / Pexels</figcaption></figure>
+<div class="assurances">
+<h3>Одноразовые картриджи</h3><p>Перед работой покажу целую упаковку и&nbsp;при вас вскрою стерильный модуль.</p>
+<h3>Сертифицированные пигменты</h3><p>При&nbsp;выборе между минеральными и&nbsp;гибридными составами учитываю цвет кожи и&nbsp;остаток старого татуажа. Так снижаю риск нежелательного синего или&nbsp;красного подтона.</p>
+<h3>Более 9&nbsp;лет в&nbsp;профессии</h3><p>Работаю в&nbsp;аппаратной технике. Согласую эскиз до&nbsp;первого касания иглы.</p>
+<h3>Свыше 5&nbsp;000&nbsp;процедур в&nbsp;Красноярске</h3><p>Если у&nbsp;вас уже есть перманент, сначала посмотрю фото при&nbsp;дневном свете и&nbsp;расскажу, возможно ли&nbsp;перекрытие.</p>
+</div></div>
+<div class="reviews"><svg><use href="#vk"/></svg><div><h3>Отзывы клиенток</h3><p>В&nbsp;подборке Лины можно прочитать сообщения клиенток в&nbsp;оригинале.</p></div><a class="button" href="https://vk.ru/lina_pmu?w=narrative-93629984_6664_456239021" target="_blank" rel="noopener">Читать отзывы в&nbsp;ВК <svg><use href="#arrow"/></svg></a></div>
+</section>
 <section class="wrap block split" id="faq"><div><div class="kicker">Перед визитом</div><h2>Частые вопросы</h2></div>
 <div>
 <details><summary>Больно ли&nbsp;делать перманент?</summary><p>Ощущения у&nbsp;всех разные. Кто-то замечает только вибрацию, кто-то чувствует покалывание. Если станет некомфортно, скажите мне сразу — сделаем паузу.</p></details>
-<details><summary>Как выглядят брови и&nbsp;губы в&nbsp;первые 3&nbsp;дня?</summary><p>В&nbsp;первые дни цвет обычно ярче, чем на&nbsp;заживших работах. На&nbsp;губах возможна небольшая отёчность, а&nbsp;на&nbsp;бровях — шелушение. Окончательный оттенок оценим после заживления.</p></details>
-<details><summary>Через сколько нужна коррекция?</summary><p>Обычно через 4–6&nbsp;недель смотрим, как лёг цвет. Если где-то оттенок стал светлее, точечно добавим пигмент.</p></details>
-<details><summary>Как подготовиться к&nbsp;визиту?</summary><p>Оставьте брови в&nbsp;их естественной форме и&nbsp;возьмите любимую помаду или карандаш. Если уже есть татуаж, заранее пришлите фото без фильтров при дневном свете.</p></details>
+<details><summary>Как&nbsp;выглядят брови и&nbsp;губы в&nbsp;первые 3&nbsp;дня?</summary><p>В&nbsp;первые дни цвет обычно ярче, чем на&nbsp;заживших работах. На&nbsp;губах возможна небольшая отёчность, а&nbsp;на&nbsp;бровях — шелушение. Окончательный оттенок оценим после заживления.</p></details>
+<details><summary>Через сколько нужна коррекция?</summary><p>Обычно через 4–6&nbsp;недель смотрим, как&nbsp;лёг цвет. Если где-то оттенок стал светлее, точечно добавим пигмент.</p></details>
+<details><summary>Как&nbsp;подготовиться к&nbsp;визиту?</summary><p>Оставьте брови в&nbsp;их естественной форме и&nbsp;возьмите любимую помаду или&nbsp;карандаш. Если уже есть татуаж, заранее пришлите фото без&nbsp;фильтров при&nbsp;дневном свете.</p></details>
 </div></section>
 <section class="wrap block split" id="contacts"><div><div class="kicker">Контакты</div><h2>Студия LINA PMU</h2><p>г.&nbsp;Красноярск, ул.&nbsp;Алексеева, 34 (Взлётка)</p>
 <a class="phone" href="tel:+79535949931">+7 (953) 594-99-31</a>
 <a class="button" href="https://vk.me/lina_pmu"><svg><use href="#vk"/></svg>Написать Лине в&nbsp;ВК</a>
 <a class="more" href="https://vk.ru/lina_pmu">Сообщество студии <svg><use href="#arrow"/></svg></a></div>
-<figure><img src="assets/images/interior.jpg" alt="Светлый косметологический кабинет" loading="lazy"><figcaption>Иллюстрация интерьера • Max Vakhtbovych / Pexels</figcaption></figure></section>
+<a class="maplink" href="https://yandex.ru/maps/?text=Красноярск%2C%20Алексеева%2C%2034" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Проложить маршрут <svg><use href="#arrow"/></svg></a></section>
 </main>
 <footer class="wrap"><a href="#top" class="brand">LINA<span>PMU</span></a>Студия перманентного макияжа</footer>
 <dialog aria-labelledby="title"><form id="request">
 <button type="button" aria-label="Закрыть" id="close">×</button><h2 id="title">Запись к&nbsp;Лине</h2>
 <label>Удобный день<input type="date" required id="date"></label>
-<label>Сообщение для Лины<textarea rows="7" id="message" readonly></textarea></label>
+<label>Сообщение для&nbsp;Лины<textarea rows="7" id="message" readonly></textarea></label>
 <small>Скопируйте расчёт и&nbsp;вставьте его в&nbsp;диалог ВК. Лина подтвердит дату и&nbsp;время в&nbsp;переписке.</small>
 <button class="button" type="submit">Скопировать и&nbsp;перейти в&nbsp;ВК <svg><use href="#arrow"/></svg></button>
 <a id="manual" hidden href="https://vk.me/lina_pmu" target="_blank" rel="noopener">Выделенный текст скопируйте вручную, затем откройте ВК ↗</a>

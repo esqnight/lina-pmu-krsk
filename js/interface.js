@@ -11,29 +11,7 @@
   });
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.querySelector("canvas");
-  const ctx = canvas.getContext("2d");
-  let offset = 0;
-  function draw() {
-    const { clientWidth: w, clientHeight: h } = canvas;
-    canvas.width = w;
-    canvas.height = h;
-    ctx.strokeStyle = "rgba(184,107,88,.09)";
-    ctx.lineWidth = .8;
-    for (let i = 0; i < 10; i++) {
-      ctx.beginPath();
-      ctx.moveTo(-10, h * .81 + i * 10);
-      ctx.bezierCurveTo(w * .17, h * 1.08 + offset, w * .31, h * .85 + i * 7, w * .62, h * 1.07);
-      ctx.stroke();
-    }
-  }
-  draw();
-  window.addEventListener("resize", draw);
   if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  canvas.parentElement.onpointermove = e => {
-    offset = (e.clientY / innerHeight - .5) * 55;
-    requestAnimationFrame(draw);
-  };
   for (const card of document.querySelectorAll(".card")) {
     card.onpointermove = event => {
       const rect = card.getBoundingClientRect();
@@ -43,4 +21,54 @@
     };
     card.onpointerleave = () => card.style.transform = "";
   }
+})();
+
+(() => {
+  const slider = document.getElementById("curtain");
+  const reveal = value => {
+    slider.parentElement.style.setProperty("--split", value + "%");
+    slider.setAttribute("aria-valuetext", Math.round(value) + "% исходного образа");
+  };
+  let motion;
+  function stop() {
+    cancelAnimationFrame(motion);
+    reveal(slider.value);
+  }
+  for (const event of ["pointerdown", "input", "focus", "keydown"]) {
+    slider.addEventListener(event, stop);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const start = performance.now();
+    function hint(now) {
+      const t = Math.min(1, (now-start)/2150);
+      reveal(Number(slider.value) + 12 * Math.sin(t*2*Math.PI) * Math.sin(t*Math.PI));
+      if (t < 1) motion = requestAnimationFrame(hint);
+    }
+    motion = requestAnimationFrame(hint);
+  }
+
+  function toggleGroup(selector, select) {
+    const buttons = [...document.querySelectorAll(selector)];
+    buttons.forEach((button, index) => {
+      button.onclick = () => {
+        buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        select(index, button);
+      };
+    });
+  }
+  const folio = document.querySelector(".folio");
+  toggleGroup(".filters button", (_, button) => {
+    const category = button.dataset.filter;
+    folio.dataset.show = category;
+    for (const work of folio.children) {
+      work.hidden = category !== "all" && work.dataset.category !== category;
+    }
+  });
+  const tones = ["#a34c45", "#bf7772", "#e3aaa0", "#cb857a"];
+  toggleGroup(".stages button", index => {
+    document.querySelectorAll(".stage > div:not(.sample)").forEach((panel,i) => {
+      panel.hidden = i !== index;
+    });
+    document.querySelector(".sample").style.setProperty("--tone", tones[index]);
+  });
 })();
