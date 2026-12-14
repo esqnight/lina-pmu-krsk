@@ -1,8 +1,10 @@
 .wrap{width:94vw;max-width:1440px}
 nav{gap:clamp(14px,1.7vw,28px)}
 .intro{background:radial-gradient(ellipse at 30% 100%,#e6b5a285,transparent 52%),radial-gradient(ellipse at 84% 8%,#ead2c8,transparent 58%),#faf7f5}
-.intro canvas{opacity:.76;mask-image:linear-gradient(125deg,#0003 8%,#0002 29%,#000 62%)}
-.hero{grid-template-columns:54% 46%;min-height:92vh;padding:3.6vh 0 4.5vh}
+.intro canvas{
+  mask-image:radial-gradient(ellipse min(52vw,790px) 54% at max(0px,calc(50% - 690px)) 43%,transparent 66%,#0002 91%,#000 100%);
+}
+.hero{width:92vw;max-width:1380px;grid-template-columns:54% 46%;min-height:92vh;padding:3.6vh 0 4.5vh}
 .copy{padding-right:clamp(24px,3vw,60px)}
 h1{font-size:clamp(34px, 3.4vw, 48px);line-height:1.12;letter-spacing:-.025em}
 h1 span{color:#a55645}
@@ -96,7 +98,8 @@ h1 span{color:#a55645}
  .reviews{flex-wrap:wrap}.reviews .button{margin-left:0}
 }
 @media(max-width:760px){
- .wrap{width:91vw}.hero{width:94vw;padding-top:32px}.copy{padding:0 1.5vw}
+ .wrap{width:91vw}.hero{padding-top:32px}
+ .intro canvas{mask-image:linear-gradient(transparent 28%,#0001 38%,#000 52%)}.copy{padding:0 1.5vw}
  .facts{padding:17px 14px}.facts div+div{padding-left:4vw}
  .actions .button{font-size:15px;min-height:52px}
  .compare{height:112vw;max-height:790px;border-width:3px}

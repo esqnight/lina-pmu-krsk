@@ -50,8 +50,9 @@ function start(canvas, context) {
   const uniforms = { phase:{value:0}, pull:{value:new THREE.Vector2()} };
   const geometry = new THREE.SphereGeometry(2.2, 128, 128);
   const pigment = new THREE.MeshPhysicalMaterial({
-    color:0xE8C5B8, iridescence:1.0, clearcoat:1.0, roughness:0.12,
-    transmission:0.6, thickness:.64, ior:1.38, iridescenceThicknessRange:[110,255]
+    color:0xC47460, metalness:0.35, roughness:0.15,
+    clearcoat:1.0, clearcoatRoughness:0.055, iridescence:0.48,
+    transmission:0.08, thickness:.64, ior:1.38, iridescenceThicknessRange:[110,255]
   });
   pigment.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
@@ -61,7 +62,7 @@ function start(canvas, context) {
   };
   const drop = new THREE.Mesh(geometry, pigment);
   const pearl = new THREE.ShaderMaterial({
-    uniforms:{ ...uniforms, blush:{value:new THREE.Color('#B86B58')}, shine:{value:new THREE.Color('#FFF8F5')} },
+    uniforms:{ ...uniforms, blush:{value:new THREE.Color('#8C4A3B')}, shine:{value:new THREE.Color('#FFF8F5')} },
     transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1,
     vertexShader:surface+`
       varying vec3 N;
@@ -81,8 +82,8 @@ function start(canvas, context) {
         vec3 n=normalize(N);
         float rim=pow(1.-clamp(dot(n,normalize(V)),0.,1.),2.);
         float fold=.5+.5*sin(6.*n.x+3.*n.y+phase*.32);
-        float glow=smoothstep(.55,1.,fold);
-        gl_FragColor=vec4(mix(blush,shine,clamp(.2+glow*.68+rim,0.,1.)),.32+.4*rim);
+        float glow=smoothstep(.87,1.,fold);
+        gl_FragColor=vec4(mix(blush,shine,clamp(glow*.65+rim,0.,1.)),.24+.28*rim);
         #include <colorspace_fragment>
       }`
   });
@@ -90,12 +91,16 @@ function start(canvas, context) {
   sheen.renderOrder = 2;
   drop.add(sheen);
   scene.add(drop);
-  const key = new THREE.DirectionalLight(0xfff8f5, 2.1);
+  const key = new THREE.DirectionalLight(0xfff8f5, 2.65);
   key.position.set(-3,4,4);
-  scene.add(key);
+  const edge = new THREE.DirectionalLight(0xffd4c4, 2.2);
+  edge.position.set(4,1,-2);
+  scene.add(key,edge);
+  scene.environmentIntensity = .66;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const target = new THREE.Vector2();
   const hero = canvas.parentElement;
+  const portrait = hero.querySelector('.compare');
   hero.addEventListener('pointermove', e => {
     const rect = hero.getBoundingClientRect();
     target.set(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height);
@@ -107,8 +112,17 @@ function start(canvas, context) {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(1.35,devicePixelRatio,1450/Math.max(w,h)));
     renderer.setSize(w,h,false);
-    drop.position.set(-.37*camera.aspect,-1.95,0);
-    drop.scale.set(Math.min(2.5,1.2*camera.aspect),1.45,.88);
+    // Map the portrait to the camera plane, even when the columns stack.
+    const anchor = portrait.getBoundingClientRect();
+    const bounds = canvas.getBoundingClientRect();
+    const units = 2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360) / h;
+    const stacked = matchMedia('(max-width:760px)').matches;
+    const x = anchor.left - bounds.left + anchor.width * (stacked ? .56 : .45);
+    const y = anchor.top - bounds.top + anchor.height * (stacked ? .48 : .61);
+    const radius = Math.max(anchor.width * .91, anchor.height * .76);
+    drop.position.set((x-w/2)*units,(h/2-y)*units,0);
+    drop.scale.set(radius*units/2.2,anchor.height*units*.84/2.2,1.02);
+    drop.rotation.z=.35;
     renderer.render(scene,camera);
   }
   let active=false, frame=0, previous=0;
@@ -119,7 +133,9 @@ function start(canvas, context) {
     uniforms.phase.value+=Math.min(50,now-previous)*.001;
     previous=now;
     uniforms.pull.value.lerp(target,.075);
-    drop.rotation.z=.42+.11*Math.sin(now*.00021)+uniforms.pull.value.x*.15;
+    key.position.x=-3+uniforms.pull.value.x*2.2;
+    key.position.y=4+uniforms.pull.value.y*1.6;
+    drop.rotation.z=.35+.11*Math.sin(now*.00021)+uniforms.pull.value.x*.15;
     renderer.render(scene,camera);
   }
   function sync() {
